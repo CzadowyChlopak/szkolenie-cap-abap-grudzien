@@ -1,7 +1,8 @@
 using {
     cuid,
     managed,
-    sap.common.CodeList
+    sap.common.CodeList,
+    Currency
 } from '@sap/cds/common';
 using {
     Amount,
@@ -15,17 +16,16 @@ entity Trips : cuid, managed {
     key ID                 : UUID;
         tripNumber         : Integer;
         status             : Association to TripStatuses default 'D';
-        starteDate         : Date;
+        startDate          : Date;
         endDate            : Date;
         purpose            : String(200);
         employee           : Association to Employees;
         isAbroad           : Boolean default false;
-        settlementCurrency : String(3) default 'PLN';
+        settlementCurrency : Currency;
         expenses           : Composition of many Expenses
                                  on expenses.trip = $self;
-        costAssignements   : Composition of many TripCostAssignments
-                                 on costAssignements.trip = $self;
-
+        costAssignments   : Composition of many TripCostAssignments
+                                 on costAssignments.trip = $self;
 }
 
 entity Expenses : cuid, managed {
