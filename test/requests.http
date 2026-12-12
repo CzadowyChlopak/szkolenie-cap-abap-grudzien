@@ -8,7 +8,7 @@ Content-Type: application/json
 {
   "ID": "b1000000-0000-4000-8000-000000000022",
   "tripNumber": 10,
-  "employee_ID": "a1000000-0000-4000-8000-000000000005",
+  "employee_ID": "a1000000-0000-4000-8000-000000000004",
   "purpose": "Szkolenie SAP CAP",
   "startDate": "2026-12-08",
   "endDate": "2026-12-09"
