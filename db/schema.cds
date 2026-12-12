@@ -8,24 +8,23 @@ using {
     Amount,
     Rate,
     Percent
-} from './type';
+} from './types';
 
 namespace training.travel;
 
 entity Trips : cuid, managed {
-    key ID                 : UUID;
-        tripNumber         : Integer;
-        status             : Association to TripStatuses default 'D';
-        startDate          : Date;
-        endDate            : Date;
-        purpose            : String(200);
-        employee           : Association to Employees;
-        isAbroad           : Boolean default false;
-        settlementCurrency : Currency;
-        expenses           : Composition of many Expenses
-                                 on expenses.trip = $self;
-        costAssignments   : Composition of many TripCostAssignments
-                                 on costAssignments.trip = $self;
+    tripNumber         : Integer;
+    status             : Association to TripStatuses default 'D';
+    startDate          : Date;
+    endDate            : Date;
+    purpose            : String(200);
+    employee           : Association to Employees;
+    isAbroad           : Boolean default false;
+    settlementCurrency : Currency default 'PLN';
+    expenses           : Composition of many Expenses
+                             on expenses.trip = $self;
+    costAssignments    : Composition of many TripCostAssignments
+                             on costAssignments.trip = $self;
 }
 
 entity Expenses : cuid, managed {
@@ -33,7 +32,7 @@ entity Expenses : cuid, managed {
     expenseType  : String(20);
     description  : String(120);
     amount       : Amount;
-    currency     : String(3);
+    currency     : Currency;
     exchangeRate : Rate;
     amountLocal  : Amount;
     trip         : Association to Trips;
