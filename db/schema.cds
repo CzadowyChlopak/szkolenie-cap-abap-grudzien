@@ -1,5 +1,9 @@
 using {cuid, managed} from '@sap/cds/common';
-using {Amount, Rate} from './type';
+using {
+    Amount,
+    Rate,
+    Percent
+} from './type';
 
 namespace training.travel;
 
@@ -15,6 +19,8 @@ entity Trips : cuid, managed {
         settlementCurrency : String(3) default 'PLN';
         expenses           : Composition of many Expenses
                                  on expenses.trip = $self;
+        costAssignements   : Composition of many TripCostAssignements
+                                 on costAssignements trip = $self;
 }
 
 entity Expenses : cuid, managed {
@@ -36,3 +42,13 @@ entity Employees : cuid, managed {
                          on trips.employee = $self;
 }
 
+entity CostCenters : cuid {
+    code : String(10);
+    name : String(60);
+}
+
+entity TripCostAssignements : cuid, managed {
+    trip         : Association to Trips;
+    costCenter   : Association to CostCenters;
+    sharePercent : Percent;
+}
